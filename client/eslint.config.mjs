@@ -14,9 +14,18 @@ const compat = new FlatCompat({
 });
 
 const eslintConfig = [
+    {
+        ignores: [
+            "node_modules",
+            "dist",
+            ".next",
+            "coverage",
+            "next-env.d.ts",
+        ],
+    },
     ...compat.extends("plugin:@typescript-eslint/recommended"),
     {
-        files: ["**/*.{ts,tsx}"],
+        files: ["src/**/*.{ts,tsx}"],
         languageOptions: {
             parser: tsParser
         },
@@ -28,6 +37,7 @@ const eslintConfig = [
         rules: {
             "prettier/prettier": "error",
             "react/react-in-jsx-scope": "off",
+            "@typescript-eslint/triple-slash-reference": "off",
         },
     },
 ];
