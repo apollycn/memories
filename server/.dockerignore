@@ -1,0 +1,26 @@
+# Node
+node_modules
+npm-debug.log
+yarn-error.log
+
+# Builds
+dist
+build
+coverage
+
+# Environment
+.env
+.env.local
+.env.development
+.env.production
+
+# System
+.DS_Store
+.git
+.gitignore
+.vscode
+
+# Dockerfiles and Compose files
+Dockerfile
+docker-compose*.yml
+.dockerignore

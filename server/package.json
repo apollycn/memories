@@ -1,0 +1,40 @@
+{
+    "name": "@memories/server",
+    "main": "dist/server.js",
+    "scripts": {
+        "dev": "nodemon src/server.ts",
+        "build": "tsc -p tsconfig.json",
+        "start": "node dist/server.js",
+        "lint": "eslint .",
+        "lint:fix": "eslint . --fix"
+    },
+    "dependencies": {
+        "@prisma/client": "^6.16.3",
+        "@solvyrn-memories/shared": "^1.0.2",
+        "bcryptjs": "^3.0.2",
+        "cors": "^2.8.5",
+        "dotenv": "^17.2.3",
+        "envalid": "^8.1.0",
+        "express": "^5.1.0",
+        "express-rate-limit": "^8.1.0",
+        "helmet": "^8.1.0",
+        "jsonwebtoken": "^9.0.2",
+        "morgan": "^1.10.1",
+        "zod": "^4.1.11"
+    },
+    "devDependencies": {
+        "@eslint/eslintrc": "^3.3.1",
+        "@types/bcryptjs": "^2.4.6",
+        "@types/cors": "^2.8.19",
+        "@types/express": "^5.0.3",
+        "@types/jsonwebtoken": "^9.0.10",
+        "@types/morgan": "^1.9.10",
+        "@types/node": "^24.6.2",
+        "@typescript-eslint/parser": "^8.45.0",
+        "eslint-plugin-prettier": "^5.5.4",
+        "nodemon": "^3.1.10",
+        "prisma": "^6.16.3",
+        "ts-node": "^10.9.2",
+        "typescript": "^5.9.3"
+    }
+}
