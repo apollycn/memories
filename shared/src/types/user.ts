@@ -3,11 +3,14 @@ import { Roles } from "../constants";
 export interface User {
     id: string;
     email: string;
+    password: string;
     name: string;
     role: Roles;
     createdAt: Date;
     updatedAt: Date;
 }
+
+export type SafeUser = Omit<User, "password">;
 
 export interface CreateUserDto {
     email: string;
@@ -22,5 +25,5 @@ export interface LoginDto {
 
 export interface AuthResponse {
     token: string;
-    user: User;
+    user: SafeUser;
 }
