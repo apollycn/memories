@@ -1,7 +1,10 @@
+import { Roles } from "../constants";
+
 export interface User {
     id: string;
     email: string;
     name: string;
+    role: Roles;
     createdAt: Date;
     updatedAt: Date;
 }
