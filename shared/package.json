@@ -1,6 +1,6 @@
 {
     "name": "@solvyrn-memories/shared",
-    "version": "2.0.0",
+    "version": "2.0.1",
     "main": "dist/index.js",
     "types": "dist/index.d.ts",
     "files": [
@@ -19,5 +19,8 @@
         "@typescript-eslint/parser": "^8.45.0",
         "eslint-plugin-prettier": "^5.5.4",
         "typescript": "^5.9.3"
+    },
+    "dependencies": {
+        "@solvyrn-memories/shared": "file:"
     }
 }
