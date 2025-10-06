@@ -4,7 +4,7 @@ export interface User {
     id: string;
     email: string;
     password: string;
-    name: string;
+    username: string;
     role: Roles;
     createdAt: Date;
     updatedAt: Date;
@@ -15,11 +15,11 @@ export type SafeUser = Omit<User, "password">;
 export interface CreateUserDto {
     email: string;
     password: string;
-    name: string;
+    username: string;
 }
 
 export interface LoginDto {
-    email: string;
+    emailOrUsername: string;
     password: string;
 }
 
