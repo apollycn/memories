@@ -4,9 +4,9 @@ import env from "../config/env";
 import { ForbiddenError, UnauthorizedError } from "./errors";
 import { Request } from "express";
 import { HttpCode } from "@solvyrn-memories/shared";
-import { jwtPayloadSchema } from "src/schemas/jwt-payload.schema";
+import { jwtPayloadSchema } from "../schemas/jwt-payload.schema";
 
-type Role = "user" | "admin";
+type Role = "USER" | "ADMIN";
 
 export interface AuthRequest extends Request {
     user?: {

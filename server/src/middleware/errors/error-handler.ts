@@ -4,7 +4,7 @@ import { handlePrismaError } from "./prisma-error-handler";
 import { HttpCode, HttpStatus } from "@solvyrn-memories/shared";
 import { ZodError } from "zod";
 import { BadRequestError, ValidationError } from "./http-errors";
-import { ApiResponseUtil } from "src/utils/api-response-util";
+import { ApiResponseUtil } from "../../utils/api-response-util";
 import { JsonWebTokenError } from "jsonwebtoken";
 
 export const errorHandler = (
