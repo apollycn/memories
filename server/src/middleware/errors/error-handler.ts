@@ -1,7 +1,7 @@
 import { NextFunction, Request, Response } from "express";
 import { AppError } from "./base";
 import { handlePrismaError } from "./prisma-error-handler";
-import { HttpStatus } from "./http-status";
+import { HttpStatus } from "@solvyrn-memories/shared";
 import { ZodError } from "zod";
 import { ValidationError } from "./http-errors";
 

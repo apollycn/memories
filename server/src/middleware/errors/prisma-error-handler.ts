@@ -9,7 +9,7 @@ import {
     PrismaConnectionError,
     PrismaTableNotFoundError,
 } from "./prisma-errors";
-import { HttpStatus } from "./http-status";
+import { HttpStatus } from "@solvyrn-memories/shared";
 
 export function handlePrismaError(error: unknown): PrismaError | null {
     // Handle Prisma validation errors

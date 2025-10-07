@@ -1,5 +1,5 @@
 import { AppError } from "./base";
-import { HttpStatus } from "./http-status";
+import { HttpStatus } from "@solvyrn-memories/shared";
 
 export class PrismaError extends AppError {
     public readonly code: string;

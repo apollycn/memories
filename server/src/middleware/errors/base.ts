@@ -1,5 +1,5 @@
 import env from "../../config/env";
-import { HttpStatus } from "./http-status";
+import { HttpStatus } from "@solvyrn-memories/shared";
 
 export class AppError extends Error {
     public readonly status: number;
