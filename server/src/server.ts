@@ -3,7 +3,7 @@ import { app } from "./app";
 import env from "./config/env";
 
 dotenv.config({
-    path: process.env.NODE_ENV === "production" ? ".env.prod" : ".env.prod",
+    path: process.env.NODE_ENV === "production" ? ".env.prod" : ".env",
 });
 
 const PORT = env.PORT || 5000;

@@ -1,6 +1,6 @@
-import { asyncHandler } from "src/utils/asyncHandler";
+import { asyncHandler } from "../utils/async-handler";
 import jwt from "jsonwebtoken";
-import env from "src/config/env";
+import env from "../config/env";
 import { ForbiddenError, UnauthorizedError } from "./errors";
 import { Request } from "express";
 import z from "zod";
@@ -35,7 +35,7 @@ export const authenticate = asyncHandler(
         }
 
         const token = authHeader.split(" ")[1];
-        req.user = jwtPayloadSchema.parse(jwt.verify(token, env.JWT_SECRET!));
+        req.user = jwtPayloadSchema.parse(jwt.verify(token, env.JWT_SECRET));
 
         next();
     }

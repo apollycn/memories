@@ -6,6 +6,7 @@ import env from "./config/env";
 import { errorHandler, NotFoundError } from "./middleware/errors";
 import { apiLimiter } from "./middleware/rateLimiter";
 import { corsOptions } from "./config/cors";
+import authRouter from "./routes/auth.routes";
 
 export const app = express();
 
@@ -15,22 +16,26 @@ app.use(morgan(env.NODE_ENV === "production" ? "combined" : "dev"));
 app.use(express.json({ limit: "10mb" }));
 app.use(express.urlencoded({ extended: true, limit: "10mb" }));
 
-app.use(apiLimiter);
+const API_PREFIX = "/memories/v1";
 
-app.get("/health", (req, res) => {
+app.use(API_PREFIX, apiLimiter);
+
+app.get("/memories/health", (req, res) => {
     res.json({
-        status: "ok",
+        status: "OK",
         timestamp: new Date().toISOString(),
         environment: env.NODE_ENV,
         uptime: process.uptime(),
     });
 });
 
-app.use("/api", (req, res, next) => {
+app.use(`${API_PREFIX}/auth`, authRouter);
+
+app.use(API_PREFIX, (req, res, next) => {
     next(new NotFoundError(`API endpoint ${req.originalUrl} not found`));
 });
 
-app.use((req, res, next) => {
+app.use("/memories", (req, res, next) => {
     next(new NotFoundError("Endpoint not found"));
 });
 

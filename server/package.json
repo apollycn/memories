@@ -10,7 +10,7 @@
     },
     "dependencies": {
         "@prisma/client": "^6.16.3",
-        "@solvyrn-memories/shared": "^1.0.2",
+        "@solvyrn-memories/shared": "^2.3.1",
         "bcryptjs": "^3.0.2",
         "cors": "^2.8.5",
         "dotenv": "^17.2.3",
@@ -31,6 +31,7 @@
         "@types/morgan": "^1.9.10",
         "@types/node": "^24.6.2",
         "@typescript-eslint/parser": "^8.45.0",
+        "eslint": "^9.37.0",
         "eslint-plugin-prettier": "^5.5.4",
         "nodemon": "^3.1.10",
         "prisma": "^6.16.3",

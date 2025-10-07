@@ -16,7 +16,7 @@ export const apiLimiter = rateLimit({
 
 export const authLimiter = rateLimit({
     windowMs: 15 * 60 * 1000,
-    max: 5, // 5 login attempts per 15 minutes
+    max: 10, // 10 login attempts per windowMs
     message: {
         success: false,
         error: {

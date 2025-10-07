@@ -12,7 +12,7 @@ const compat = new FlatCompat({
 });
 
 const eslintConfig = [
-    ...compat.extends("prettier"),
+    ...compat.extends(),
     {
         files: ["**/*.{js,mjs,cjs,ts,mts,cts}"],
         languageOptions: {
