@@ -9,7 +9,7 @@ import {
     PrismaConnectionError,
     PrismaTableNotFoundError,
 } from "./prisma-errors";
-import { HttpStatus } from "@solvyrn-memories/shared";
+import { HttpCode, HttpStatus } from "@solvyrn-memories/shared";
 
 export function handlePrismaError(error: unknown): PrismaError | null {
     // Handle Prisma validation errors
@@ -64,6 +64,7 @@ export function handlePrismaError(error: unknown): PrismaError | null {
             return new PrismaError(
                 "Required field is missing",
                 HttpStatus.BAD_REQUEST,
+                HttpCode.PRISMA_NOT_FOUND,
                 "P2011"
             );
         }
@@ -73,6 +74,7 @@ export function handlePrismaError(error: unknown): PrismaError | null {
             return new PrismaError(
                 "Missing required value",
                 HttpStatus.BAD_REQUEST,
+                HttpCode.PRISMA_NOT_FOUND,
                 "P2012"
             );
         }
@@ -82,6 +84,7 @@ export function handlePrismaError(error: unknown): PrismaError | null {
             return new PrismaError(
                 "Missing required argument",
                 HttpStatus.BAD_REQUEST,
+                HttpCode.PRISMA_NOT_FOUND,
                 "P2013"
             );
         }
@@ -90,9 +93,9 @@ export function handlePrismaError(error: unknown): PrismaError | null {
             // Generic Prisma error
             return new PrismaError(
                 "Database operation failed",
-                HttpStatus.BAD_REQUEST,
-                error.code,
-                error.meta
+                HttpStatus.INTERNAL_SERVER_ERROR,
+                HttpCode.DATABASE_ERROR,
+                ""
             );
         }
     }

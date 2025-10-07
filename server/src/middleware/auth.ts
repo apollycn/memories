@@ -3,7 +3,8 @@ import jwt from "jsonwebtoken";
 import env from "../config/env";
 import { ForbiddenError, UnauthorizedError } from "./errors";
 import { Request } from "express";
-import z from "zod";
+import { HttpCode } from "@solvyrn-memories/shared";
+import { jwtPayloadSchema } from "src/schemas/jwt-payload.schema";
 
 type Role = "user" | "admin";
 
@@ -20,18 +21,15 @@ interface AuthorizeOptions {
     ownerParam?: string;
 }
 
-export const jwtPayloadSchema = z.object({
-    id: z.string(),
-    email: z.email(),
-    role: z.enum(["admin", "user"]),
-});
-
 export const authenticate = asyncHandler(
     async (req: AuthRequest, res, next) => {
         const authHeader = req.headers.authorization;
 
         if (!authHeader || !authHeader.startsWith("Bearer ")) {
-            throw new UnauthorizedError("No authentication token provided");
+            throw new UnauthorizedError(
+                "No authentication token provided",
+                HttpCode.INVALID_TOKEN
+            );
         }
 
         const token = authHeader.split(" ")[1];

@@ -1,9 +1,11 @@
 import { NextFunction, Request, Response } from "express";
 import { AppError } from "./base";
 import { handlePrismaError } from "./prisma-error-handler";
-import { HttpStatus } from "@solvyrn-memories/shared";
+import { HttpCode, HttpStatus } from "@solvyrn-memories/shared";
 import { ZodError } from "zod";
-import { ValidationError } from "./http-errors";
+import { BadRequestError, ValidationError } from "./http-errors";
+import { ApiResponseUtil } from "src/utils/api-response-util";
+import { JsonWebTokenError } from "jsonwebtoken";
 
 export const errorHandler = (
     error: Error | AppError,
@@ -19,19 +21,24 @@ export const errorHandler = (
         handledError = new AppError(
             "An unexpected error occurred",
             HttpStatus.INTERNAL_SERVER_ERROR,
+            HttpCode.INTERNAL_SERVER_ERROR,
             false
         );
     }
 
     if (handledError instanceof ZodError) {
-        handledError = new ValidationError("Zod validation error");
+        handledError = new ValidationError(
+            "Zod validation error",
+            HttpCode.VALIDATION_ERROR
+        );
     }
 
-    const appError = handledError as AppError;
-
-    if (!appError.isOperational) {
-        console.error("Non-operational error:", appError);
+    if (handledError instanceof JsonWebTokenError) {
+        handledError = new BadRequestError(
+            "Invalid JWT signature",
+            HttpCode.INVALID_TOKEN
+        );
     }
 
-    res.status(appError.status).json(appError.toJSON());
+    ApiResponseUtil.error(res, handledError as AppError);
 };

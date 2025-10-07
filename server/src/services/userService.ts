@@ -7,7 +7,10 @@ import {
     User,
 } from "@solvyrn-memories/shared";
 import prisma from "../config/prisma";
-import { BadRequestError, UnauthorizedError } from "../middleware/errors";
+import {
+    PrismaInvalidDataError,
+    PrismaUniqueConstraintError,
+} from "../middleware/errors";
 import env from "../config/env";
 import { JWTDateValue } from "../types/jwt-date";
 
@@ -21,7 +24,7 @@ export class UserService {
         });
 
         if (existingUserWithEmail) {
-            throw new BadRequestError("User with this email already exists");
+            throw new PrismaUniqueConstraintError("email");
         }
 
         const existingUserWithUsername = await prisma.user.findUnique({
@@ -30,7 +33,7 @@ export class UserService {
         });
 
         if (existingUserWithUsername) {
-            throw new BadRequestError("User with this username already exists");
+            throw new PrismaUniqueConstraintError("username");
         }
 
         const hashedPassword = await bcrypt.hash(password, 10);
@@ -70,7 +73,7 @@ export class UserService {
 
         const isValidPassword = await bcrypt.compare(password, user.password);
         if (!isValidPassword) {
-            throw new UnauthorizedError("Invalid email or password");
+            throw new PrismaInvalidDataError("Invalid email or password");
         }
 
         const token = this.generateToken(user as User);
