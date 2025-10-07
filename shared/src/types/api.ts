@@ -1,3 +1,5 @@
+import { HttpCode } from "../constants";
+
 export interface ApiResponse<T = any> {
     success: boolean;
     data?: T;
@@ -7,7 +9,9 @@ export interface ApiResponse<T = any> {
 }
 
 export interface ApiError {
-    code: string;
     message: string;
-    details?: any;
+    status: number;
+    code: HttpCode;
+    isOperational: boolean;
+    stack: string | undefined;
 }
