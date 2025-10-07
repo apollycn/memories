@@ -1,3 +1,3 @@
-export * from "./http-status";
+export * from "./http";
 export * from "./api-routes";
 export * from "./roles";
