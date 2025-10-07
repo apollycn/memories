@@ -2,22 +2,11 @@ import { asyncHandler } from "../utils/async-handler";
 import jwt from "jsonwebtoken";
 import env from "../config/env";
 import { ForbiddenError, UnauthorizedError } from "./errors";
-import { Request } from "express";
-import { HttpCode } from "@solvyrn-memories/shared";
+import { AuthRequest, HttpCode, Roles } from "@solvyrn-memories/shared";
 import { jwtPayloadSchema } from "../schemas/jwt-payload.schema";
 
-type Role = "USER" | "ADMIN";
-
-export interface AuthRequest extends Request {
-    user?: {
-        id: string;
-        email: string;
-        role: Role;
-    };
-}
-
 interface AuthorizeOptions {
-    roles?: Role[];
+    roles?: Roles[];
     ownerParam?: string;
 }
 

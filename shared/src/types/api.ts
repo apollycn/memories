@@ -1,4 +1,5 @@
-import { HttpCode } from "../constants";
+import { Request } from "express";
+import { HttpCode, Roles } from "../constants";
 
 export interface ApiResponse<T = any> {
     success: boolean;
@@ -14,4 +15,12 @@ export interface ApiError {
     code: HttpCode;
     isOperational: boolean;
     stack: string | undefined;
+}
+
+export interface AuthRequest extends Request {
+    user?: {
+        id: string;
+        email: string;
+        role: Roles;
+    };
 }

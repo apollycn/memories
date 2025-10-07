@@ -1,10 +1,10 @@
 import { Response } from "express";
-import { AuthRequest } from "../middleware/auth";
 import { asyncHandler } from "../utils/async-handler";
-import { HttpStatus, LoginDto } from "@solvyrn-memories/shared";
+import { AuthRequest, HttpStatus, LoginDto } from "@solvyrn-memories/shared";
 import { UserService } from "../services/userService";
 import { ApiResponseUtil } from "../utils/api-response-util";
 
+// TODO: Add a refresh token and access token for better security
 export class AuthController {
     register = asyncHandler(async (req, res, next) => {
         const result = await UserService.createUser(req.body);
