@@ -1,7 +1,6 @@
 {
     "name": "memories",
     "version": "0.0.1",
-    "workspaces": ["server", "client", "shared"],
     "scripts": {
         "dev": "docker-compose up",
         "dev:build": "docker-compose up --build",
@@ -15,7 +14,7 @@
         "prod:up": "docker-compose -f docker-compose.prod.yml up -d",
         "prod:down": "docker-compose -f docker-compose.prod.yml down",
         "prod:build": "docker-compose -f docker-compose.prod.yml up --build -d",
-        "lint": "npm run lint -w server && npm run lint -w client && npm run lint -w shared",
+        "lint": "cd server && npm run lint && cd ../client && npm run lint && cd ../shared && npm run lint && cd..",
         "lint:fix": "npm run lint:fix -w server && npm run lint:fix -w client && npm run lint:fix -w shared"
     },
     "devDependencies": {
