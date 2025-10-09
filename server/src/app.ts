@@ -7,6 +7,7 @@ import { errorHandler, NotFoundError } from "./middleware/errors";
 import { apiLimiter } from "./middleware/rateLimiter";
 import { corsOptions } from "./config/cors";
 import authRouter from "./routes/auth.routes";
+import userRouter from "./routes/user.routes";
 
 export const app = express();
 
@@ -30,6 +31,7 @@ app.get("/memories/health", (req, res) => {
 });
 
 app.use(`${API_PREFIX}/auth`, authRouter);
+app.use(`${API_PREFIX}/users`, userRouter);
 
 app.use(API_PREFIX, (req, res, next) => {
     next(new NotFoundError(`API endpoint ${req.originalUrl} not found`));

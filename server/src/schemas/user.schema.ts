@@ -40,6 +40,12 @@ export const loginSchema = z.object({
     }),
 });
 
+export const getUserByIdSchema = z.object({
+    params: z.object({
+        id: z.uuid("Invalid user ID"),
+    }),
+});
+
 export const updateUserSchema = z.object({
     params: z.object({
         id: z.uuid("Invalid user ID"),
@@ -52,8 +58,10 @@ export const updateUserSchema = z.object({
 
 export const getUsersSchema = z.object({
     query: z.object({
-        page: z.string().regex(/^\d+$/).transform(Number).optional(),
-        limit: z.string().regex(/^\d+$/).transform(Number).optional(),
-        search: z.string().optional(),
+        cursor: z.string().optional(),
+        limit: z.preprocess(
+            (val) => (val ? Number(val) : 10),
+            z.number().int().positive().max(100)
+        ),
     }),
 });

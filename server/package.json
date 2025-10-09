@@ -10,7 +10,7 @@
     },
     "dependencies": {
         "@prisma/client": "^6.16.3",
-        "@solvyrn-memories/shared": "^2.6.0",
+        "@solvyrn-memories/shared": "^2.7.2",
         "bcryptjs": "^3.0.2",
         "cors": "^2.8.5",
         "dotenv": "^17.2.3",

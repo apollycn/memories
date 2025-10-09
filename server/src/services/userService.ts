@@ -3,6 +3,7 @@ import jwt from "jsonwebtoken";
 import {
     AuthResponse,
     CreateUserDto,
+    PaginationParams,
     SafeUser,
     User,
 } from "@solvyrn-memories/shared";
@@ -90,9 +91,15 @@ export class UserService {
         return this.toPublicUser(user as User);
     }
 
-    static async getAllUsers(): Promise<SafeUser[]> {
+    static async getUsers({
+        cursor,
+        limit,
+    }: PaginationParams<string>): Promise<SafeUser[]> {
         const users = (await prisma.user.findMany({
-            orderBy: { createdAt: "desc" },
+            take: limit,
+            cursor: cursor ? { id: cursor } : undefined,
+            skip: cursor ? 1 : 0,
+            orderBy: { createdAt: "asc" },
         })) as User[];
 
         return users.map(this.toPublicUser);
