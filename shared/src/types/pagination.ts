@@ -1,6 +1,6 @@
 export interface PaginationParams<T> {
     cursor?: T;
-    limit?: number;
+    limit: number;
 }
 
 export interface PaginatedResponse<T, K> {
