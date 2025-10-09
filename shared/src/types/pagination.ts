@@ -1,14 +1,13 @@
-export interface PaginationParams {
-    page?: number;
+export interface PaginationParams<T> {
+    cursor?: T;
     limit?: number;
 }
 
-export interface PaginatedResponse<T> {
-    data: T[];
+export interface PaginatedResponse<T, K> {
+    data: K[];
     pagination: {
-        page: number;
+        nextCursor?: T;
         limit: number;
-        total: number;
-        totalPages: number;
+        hasMore: boolean;
     };
 }
