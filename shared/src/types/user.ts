@@ -23,6 +23,12 @@ export interface LoginDto {
     password: string;
 }
 
+export interface UpdateUserDto {
+    email?: string;
+    password?: string;
+    username?: string;
+}
+
 export interface AuthResponse {
     token: string;
     user: SafeUser;
