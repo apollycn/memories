@@ -2,16 +2,24 @@
     "extends": "./tsconfig.base.json.link",
     "compilerOptions": {
         "outDir": "dist",
-        "rootDir": "./src",
+        "rootDir": ".",
         "module": "commonjs",
         "moduleResolution": "node",
-        "noEmit": false
-    },  
+        "noEmit": false,
+        "declaration": true,
+        "types": [
+            "jest",
+            "node"
+        ]
+    },
     "include": [
-        "src/**/*"
-    ],
+        "src/**/*",
+        "**/*.test.ts",
+        "**/*.spec.ts",
+        "jest.setup.ts"
+, "__tests__"    ],
     "exclude": [
         "node_modules",
-        "dist"
+        "dist",
     ],
 }

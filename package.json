@@ -7,17 +7,25 @@
         "dev:up": "docker-compose up",
         "dev:down": "docker-compose down",
         "dev:clean": "docker-compose down -v",
+
+        "test": "docker-compose -f docker-compose.test.yml up --build --abort-on-container-exit",
+        "test:clean": "docker-compose -f docker-compose.test.yml down -v",
+
         "logs:server": "docker-compose logs -f server",
         "logs:client": "docker-compose logs -f client",
         "logs:db": "docker-compose logs -f db",
+
         "shell:server": "docker exec -it memories-server sh",
         "shell:client": "docker exec -it memories-client sh",
         "shell:db": "docker exec -it memories-db psql -U leo -d memories",
+
         "prisma:studio": "docker-compose exec server npx prisma studio",
         "prisma:migrate": "docker-compose exec server npx prisma migrate dev",
+
         "prod:up": "docker-compose -f docker-compose.prod.yml up -d",
         "prod:down": "docker-compose -f docker-compose.prod.yml down",
         "prod:build": "docker-compose -f docker-compose.prod.yml up --build -d",
+
         "lint": "cd server && npm run lint && cd ../client && npm run lint && cd ../shared && npm run lint && cd..",
         "lint:fix": "npm run lint:fix -w server && npm run lint:fix -w client && npm run lint:fix -w shared"
     },
