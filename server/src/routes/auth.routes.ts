@@ -11,5 +11,6 @@ const authController = new AuthController();
 router.post("/register", validate(registerSchema), authController.register);
 router.post("/login", validate(loginSchema), authLimiter, authController.login);
 router.get("/me", authenticate, authController.getMe);
+router.post("/forgot", authenticate);
 
 export default router;

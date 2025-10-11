@@ -5,6 +5,7 @@ import {
     CreateUserDto,
     PaginationParams,
     SafeUser,
+    UpdateUserDto,
     User,
 } from "@solvyrn-memories/shared";
 import prisma from "../config/prisma";
@@ -86,6 +87,18 @@ export class UserService {
     static async getUserById(id: string): Promise<SafeUser> {
         const user = await prisma.user.findUniqueOrThrow({
             where: { id },
+        });
+
+        return this.toPublicUser(user as User);
+    }
+
+    static async updateUserById(
+        id: string,
+        data: UpdateUserDto
+    ): Promise<SafeUser> {
+        const user = await prisma.user.update({
+            where: { id },
+            data,
         });
 
         return this.toPublicUser(user as User);

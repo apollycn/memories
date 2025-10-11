@@ -24,7 +24,7 @@ export class AuthController {
         ApiResponseUtil.success(res, result, "Login successful");
     });
 
-    getMe = asyncHandler(async (req: AuthRequest, res: Response) => {
+    getMe = asyncHandler(async (req: AuthRequest, res) => {
         const user = await UserService.getUserById(req.user!.id);
         ApiResponseUtil.success(
             res,
@@ -33,4 +33,6 @@ export class AuthController {
             HttpStatus.PARTIAL_CONTENT
         );
     });
+
+    forgot = asyncHandler(async (req: AuthRequest) => {});
 }

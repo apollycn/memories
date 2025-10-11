@@ -1,4 +1,5 @@
 import {
+    AuthRequest,
     PaginatedResponse,
     PaginationParams,
     SafeUser,
@@ -8,8 +9,8 @@ import { ApiResponseUtil } from "../utils/api-response-util";
 import { asyncHandler } from "../utils/async-handler";
 
 export class UserController {
-    getUserById = asyncHandler(async (req, res, next) => {
-        const user = await UserService.getUserById(req.params.id);
+    getUserById = asyncHandler(async (req: AuthRequest, res, next) => {
+        const user = await UserService.getUserById(req.user!.id);
 
         ApiResponseUtil.success(
             res,
@@ -35,10 +36,12 @@ export class UserController {
             },
         };
 
-        return ApiResponseUtil.success(
-            res,
-            resData,
-            "Successfully obtained users"
-        );
+        ApiResponseUtil.success(res, resData, "Successfully obtained users");
+    });
+
+    updateUserById = asyncHandler(async (req: AuthRequest, res, next) => {
+        const user = await UserService.updateUserById(req.user!.id, req.body);
+
+        ApiResponseUtil.success(res, user, "Successfully updated user");
     });
 }
